@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1E4FA0">
+<title>Für Sina</title>
+<style>
+  :root { --blue:#1E4FA0; --deep:#102c5e; --white:#fff; --soft:rgba(255,255,255,.14); }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html { background:#102c5e; } html,body { min-height:100%; }
+  body {
+    font-family:-apple-system, BlinkMacSystemFont, "SF Pro Rounded", "Segoe UI", Roboto, sans-serif;
+    color:var(--white);
+    background:radial-gradient(120% 80% at 50% 0%, #2a62bd 0%, var(--blue) 45%, var(--deep) 100%);
+    min-height:100vh; overflow-x:hidden;
+    padding:calc(env(safe-area-inset-top) + 40px) 22px calc(env(safe-area-inset-bottom) + 32px);
+  }
+  .hearts { position:fixed; inset:0; pointer-events:none; overflow:hidden; z-index:0; }
+  .hearts span {
+    position:absolute; bottom:-40px; opacity:0; font-size:18px; color:rgba(255,255,255,.35);
+    animation:rise linear infinite;
+  }
+  @keyframes rise {
+    0% { transform:translateY(0) scale(.8); opacity:0; }
+    10% { opacity:1; }
+    100% { transform:translateY(-110vh) scale(1.2); opacity:0; }
+  }
+  main { position:relative; z-index:1; max-width:440px; margin:0 auto; text-align:center; }
+  .logo { width:92px; height:92px; margin:0 auto 18px; animation:beat 1.6s ease-in-out infinite; }
+  @keyframes beat { 0%,100%{transform:scale(1)} 15%{transform:scale(1.12)} 30%{transform:scale(1)} 45%{transform:scale(1.08)} }
+  .kicker { font-size:13px; letter-spacing:.22em; text-transform:uppercase; opacity:.8; }
+  h1 { font-size:36px; line-height:1.1; margin:8px 0 14px; font-weight:800; }
+  .lead { font-size:18px; line-height:1.5; opacity:.95; }
+  .lead strong { font-weight:800; }
+  .card { background:var(--soft); border:1px solid rgba(255,255,255,.22); border-radius:22px; padding:22px 18px; margin:28px 0 18px; backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); }
+  .date { font-size:15px; opacity:.85; margin-bottom:14px; }
+  .date b { display:block; font-size:22px; opacity:1; margin-top:4px; }
+  .count { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; }
+  .count div { background:rgba(255,255,255,.12); border-radius:14px; padding:12px 4px 10px; }
+  .count b { display:block; font-size:28px; font-variant-numeric:tabular-nums; font-weight:800; }
+  .count small { font-size:11px; letter-spacing:.08em; text-transform:uppercase; opacity:.8; }
+  .done { font-size:22px; font-weight:800; display:none; }
+  .btn { display:block; width:100%; padding:16px; border-radius:16px; font-size:17px; font-weight:700; text-decoration:none; margin-top:12px; }
+  .btn.primary { background:var(--white); color:var(--blue); }
+  .btn.ghost { border:1.5px solid rgba(255,255,255,.6); color:var(--white); }
+  .addr { font-size:14px; opacity:.8; margin-top:18px; line-height:1.5; }
+  .addr a { color:var(--white); }
+  footer { margin-top:34px; font-size:16px; opacity:.9; }
+  footer span { display:block; font-size:22px; font-weight:800; margin-top:4px; }
+</style>
+</head>
+<body>
+<div class="hearts" id="hearts" aria-hidden="true"></div>
+<main>
+  <svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+  <div class="kicker">Alles Liebe zum Geburtstag</div>
+  <h1>Für dich, Sina</h1>
+  <p class="lead">Wir freuen uns auf einen Abend voller Lachen, Tempo und Kurven.<br><strong>Die ersten 2 Runden BattleKart gehen auf uns.</strong></p>
+
+  <section class="card">
+    <div class="date">Gemeinsamer Renntag<b>Samstag, 13. März 2027</b></div>
+    <div class="count" id="count">
+      <div><b id="d">–</b><small>Tage</small></div>
+      <div><b id="h">–</b><small>Std</small></div>
+      <div><b id="m">–</b><small>Min</small></div>
+      <div><b id="s">–</b><small>Sek</small></div>
+    </div>
+    <div class="done" id="done">Heute ist Renntag!</div>
+  </section>
+
+  <a class="btn primary" href="../termin.ics">In Kalender eintragen</a>
+  <a class="btn ghost" href="https://eventcenter-dissen.de/battlekart/">BattleKart ansehen</a>
+
+  <p class="addr">Eventcenter Dissen<br>Heidländer Weg 39, 49201 Dissen a. T. W.<br>
+    <a href="https://maps.apple.com/?q=Eventcenter%20Dissen&amp;address=Heidl%C3%A4nder%20Weg%2039,%2049201%20Dissen">In Karten öffnen</a></p>
+
+  <footer>Von Herzen<span>Katha &amp; Flo</span></footer>
+</main>
+<script>
+  // Zeitpunkt anpassen, sobald die Uhrzeit feststeht (Ortszeit), z. B. "2027-03-13T15:00:00+01:00"
+  const TARGET = new Date("2027-03-13T00:00:00+01:00");
+  const pad = n => String(n).padStart(2, "0");
+  function tick() {
+    let diff = TARGET - new Date();
+    if (diff <= 0) {
+      document.getElementById("count").style.display = "none";
+      document.getElementById("done").style.display = "block";
+      return;
+    }
+    const d = Math.floor(diff / 864e5); diff -= d * 864e5;
+    const h = Math.floor(diff / 36e5);  diff -= h * 36e5;
+    const m = Math.floor(diff / 6e4);   diff -= m * 6e4;
+    const s = Math.floor(diff / 1e3);
+    document.getElementById("d").textContent = d;
+    document.getElementById("h").textContent = pad(h);
+    document.getElementById("m").textContent = pad(m);
+    document.getElementById("s").textContent = pad(s);
+  }
+  tick(); setInterval(tick, 1000);
+
+  const box = document.getElementById("hearts");
+  for (let i = 0; i < 14; i++) {
+    const el = document.createElement("span");
+    el.textContent = "♥";
+    el.style.left = Math.random() * 100 + "%";
+    el.style.fontSize = 12 + Math.random() * 18 + "px";
+    el.style.animationDuration = 9 + Math.random() * 9 + "s";
+    el.style.animationDelay = -Math.random() * 18 + "s";
+    box.appendChild(el);
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#111111">
+<title>Michael, bereit zu verlieren?</title>
+<style>
+  :root { --black:#111; --yellow:#F5E400; --grey:#1c1c1c; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body {
+    font-family:-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background:var(--black); color:#fff; min-height:100vh; overflow-x:hidden;
+    padding:0 0 calc(env(safe-area-inset-bottom) + 32px);
+  }
+  .flag {
+    height:28px;
+    background:
+      conic-gradient(#fff 25%, #111 0 50%, #fff 0 75%, #111 0) 0 0 / 28px 28px;
+    animation:roll 1.2s linear infinite;
+  }
+  @keyframes roll { to { background-position:28px 0; } }
+  .speed { position:fixed; inset:0; pointer-events:none; z-index:0; overflow:hidden; }
+  .speed i {
+    position:absolute; height:2px; width:120px; left:-140px;
+    background:linear-gradient(90deg, transparent, rgba(245,228,0,.55));
+    animation:zoom linear infinite;
+  }
+  @keyframes zoom { to { transform:translateX(calc(100vw + 280px)); } }
+  main { position:relative; z-index:1; max-width:440px; margin:0 auto; padding:calc(env(safe-area-inset-top) + 34px) 22px 0; text-align:center; }
+  .logo { width:88px; height:88px; margin:0 auto 14px; filter:drop-shadow(0 0 18px rgba(245,228,0,.5)); animation:zap 2.4s infinite; }
+  @keyframes zap { 0%,88%,100%{transform:rotate(0)} 90%{transform:rotate(-8deg) scale(1.1)} 94%{transform:rotate(6deg) scale(1.1)} }
+  .kicker { font-size:13px; letter-spacing:.22em; text-transform:uppercase; color:var(--yellow); font-weight:700; }
+  h1 { font-size:40px; line-height:1.02; margin:10px 0 14px; font-weight:900; font-style:italic; text-transform:uppercase; }
+  h1 em { color:var(--yellow); font-style:italic; }
+  .lead { font-size:18px; line-height:1.5; color:#ddd; }
+  .lead strong { color:#fff; }
+  .card { background:var(--grey); border:2px solid var(--yellow); border-radius:18px; padding:20px 16px; margin:28px 0 18px; transform:skewX(-3deg); }
+  .card > * { transform:skewX(3deg); }
+  .date { font-size:14px; color:#bbb; margin-bottom:14px; text-transform:uppercase; letter-spacing:.1em; }
+  .date b { display:block; font-size:22px; color:#fff; margin-top:4px; letter-spacing:0; text-transform:none; }
+  .count { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; }
+  .count div { background:#000; border-radius:10px; padding:12px 4px 10px; }
+  .count b { display:block; font-size:28px; font-variant-numeric:tabular-nums; font-weight:900; color:var(--yellow); }
+  .count small { font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:#999; }
+  .sub { margin-top:12px; font-size:14px; color:#aaa; font-style:italic; }
+  .done { font-size:22px; font-weight:900; color:var(--yellow); display:none; }
+  .btn { display:block; width:100%; padding:16px; border-radius:12px; font-size:17px; font-weight:800; text-decoration:none; margin-top:12px; text-transform:uppercase; letter-spacing:.04em; }
+  .btn.primary { background:var(--yellow); color:#111; }
+  .btn.ghost { border:2px solid #fff; color:#fff; }
+  .rules { text-align:left; margin-top:26px; background:var(--grey); border-radius:14px; padding:16px 18px; font-size:15px; line-height:1.6; color:#ccc; }
+  .rules h2 { font-size:13px; letter-spacing:.18em; text-transform:uppercase; color:var(--yellow); margin-bottom:6px; }
+  .rules li { margin-left:18px; }
+  .addr { font-size:14px; color:#999; margin-top:18px; line-height:1.5; }
+  .addr a { color:var(--yellow); }
+  footer { margin-top:30px; font-size:15px; color:#aaa; }
+  footer span { display:block; font-size:22px; font-weight:900; color:#fff; margin-top:4px; font-style:italic; }
+</style>
+</head>
+<body>
+<div class="flag" aria-hidden="true"></div>
+<div class="speed" id="speed" aria-hidden="true"></div>
+<main>
+  <svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><path fill="#F5E400" d="M13.5 1.5 4 13.5h6.2L8.8 22.5 20 9.5h-6.4l1.9-8z"/></svg>
+  <div class="kicker">Happy Birthday, Michael</div>
+  <h1>2 Runden<br>zum <em>Verlieren</em></h1>
+  <p class="lead">Die ersten 2 Runden BattleKart gehen auf uns.<br><strong>Den Rest zahlst du selbst.</strong></p>
+
+  <section class="card">
+    <div class="date">Deine Niederlage ist terminiert<b>Samstag, 13. März 2027</b></div>
+    <div class="count" id="count">
+      <div><b id="d">–</b><small>Tage</small></div>
+      <div><b id="h">–</b><small>Std</small></div>
+      <div><b id="m">–</b><small>Min</small></div>
+      <div><b id="s">–</b><small>Sek</small></div>
+    </div>
+    <div class="sub" id="sub">Genug Zeit zum Üben. Hilft aber nicht.</div>
+    <div class="done" id="done">Heute ist Zahltag. Äh, Renntag.</div>
+  </section>
+
+  <a class="btn primary" href="../termin.ics">Eintragen. Keine Ausreden.</a>
+  <a class="btn ghost" href="https://eventcenter-dissen.de/battlekart/">Strecke ansehen</a>
+
+  <section class="rules">
+    <h2>Rennregeln</h2>
+    <ul>
+      <li>Wer zuletzt ins Ziel kommt, gibt die Getränke aus.</li>
+      <li>Ausreden wie „Mein Kart war langsamer“ sind ungültig.</li>
+      <li>Abschleppdienst ist nicht im Gutschein enthalten.</li>
+    </ul>
+  </section>
+
+  <p class="addr">Eventcenter Dissen<br>Heidländer Weg 39, 49201 Dissen a. T. W.<br>
+    <a href="https://maps.apple.com/?q=Eventcenter%20Dissen&amp;address=Heidl%C3%A4nder%20Weg%2039,%2049201%20Dissen">Navi starten (falls du überhaupt hinfindest)</a></p>
+
+  <footer>Wir sehen uns auf der Strecke<span>Katha &amp; Flo</span></footer>
+</main>
+<script>
+  // Zeitpunkt anpassen, sobald die Uhrzeit feststeht (Ortszeit), z. B. "2027-03-13T15:00:00+01:00"
+  const TARGET = new Date("2027-03-13T00:00:00+01:00");
+  const pad = n => String(n).padStart(2, "0");
+  function tick() {
+    let diff = TARGET - new Date();
+    if (diff <= 0) {
+      ["count", "sub"].forEach(id => document.getElementById(id).style.display = "none");
+      document.getElementById("done").style.display = "block";
+      return;
+    }
+    const d = Math.floor(diff / 864e5); diff -= d * 864e5;
+    const h = Math.floor(diff / 36e5);  diff -= h * 36e5;
+    const m = Math.floor(diff / 6e4);   diff -= m * 6e4;
+    const s = Math.floor(diff / 1e3);
+    document.getElementById("d").textContent = d;
+    document.getElementById("h").textContent = pad(h);
+    document.getElementById("m").textContent = pad(m);
+    document.getElementById("s").textContent = pad(s);
+  }
+  tick(); setInterval(tick, 1000);
+
+  const box = document.getElementById("speed");
+  for (let i = 0; i < 12; i++) {
+    const el = document.createElement("i");
+    el.style.top = Math.random() * 100 + "%";
+    el.style.animationDuration = 0.8 + Math.random() * 1.4 + "s";
+    el.style.animationDelay = -Math.random() * 2 + "s";
+    box.appendChild(el);
+  }
+</script>
+</body>
+</html>

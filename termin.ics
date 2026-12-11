@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Katha und Flo//BattleKart//DE
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:battlekart-20270313@katha-flo
+DTSTAMP:20261211T093000Z
+DTSTART;VALUE=DATE:20270313
+DTEND;VALUE=DATE:20270314
+SUMMARY:BattleKart mit Katha & Flo
+LOCATION:Eventcenter Dissen\, Heidländer Weg 39\, 49201 Dissen am Teutoburger Wald
+DESCRIPTION:Geburtstagsgeschenk: Die ersten 2 Runden gehen auf Katha & Flo.\nhttps://eventcenter-dissen.de/battlekart/
+URL:https://eventcenter-dissen.de/battlekart/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Morgen ist Renntag!
+TRIGGER:-PT6H
+END:VALARM
+END:VEVENT
+END:VCALENDAR
